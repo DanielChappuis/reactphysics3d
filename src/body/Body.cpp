@@ -396,6 +396,13 @@ AABB Body::getAABB() const {
  */
 void Body::setTransform(const Transform& transform) {
 
+    // Check that the transform is valid
+    if (!transform.isValid()) {
+        RP3D_LOG(mWorld.mConfig.worldName, Logger::Level::Error, Logger::Category::Body,
+                 "Error when setting the transform of the body: the transform is not valid",  __FILE__, __LINE__);
+    }
+    assert(transform.isValid());
+
     // Update the transform of the body
     mWorld.mTransformComponents.setTransform(mEntity, transform);
 

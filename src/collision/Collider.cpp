@@ -105,6 +105,13 @@ void Collider::setCollideWithMaskBits(unsigned short collideWithMaskBits) {
  */
 void Collider::setLocalToBodyTransform(const Transform& transform) {
 
+    // Check that the transform is valid
+    if (!transform.isValid()) {
+        RP3D_LOG(mBody->mWorld.mConfig.worldName, Logger::Level::Error, Logger::Category::Collider,
+                 "Error when setting the local-to-body transform of a collider: the transform is not valid",  __FILE__, __LINE__);
+    }
+    assert(transform.isValid());
+
     mBody->mWorld.mCollidersComponents.setLocalToBodyTransform(mEntity, transform);
 
     // Update the local-to-world transform
