@@ -169,6 +169,8 @@ void RigidBody::applyLocalForceAtLocalPosition(const Vector3& force, const Vecto
  */
 void RigidBody::applyWorldForceAtLocalPosition(const Vector3& force, const Vector3& point) {
 
+    assert(force.isFinite());
+
     // If it is not a dynamic body, we do nothing
     if (mWorld.mRigidBodyComponents.getBodyType(mEntity) != BodyType::DYNAMIC) return;
 
@@ -219,6 +221,8 @@ void RigidBody::applyLocalForceAtWorldPosition(const Vector3& force, const Vecto
  * @param point The point where the force is applied (in world-space)
  */
 void RigidBody::applyWorldForceAtWorldPosition(const Vector3& force, const Vector3& point) {
+
+    assert(force.isFinite());
 
     // If it is not a dynamic body, we do nothing
     if (mWorld.mRigidBodyComponents.getBodyType(mEntity) != BodyType::DYNAMIC) return;
@@ -296,6 +300,8 @@ void RigidBody::applyLocalForceAtCenterOfMass(const Vector3& force) {
  * @param force The external force (in world-space) to apply on the center of mass of the body (in Newtons)
  */
 void RigidBody::applyWorldForceAtCenterOfMass(const Vector3& force) {
+
+    assert(force.isFinite());
 
     // If it is not a dynamic body, we do nothing
     if (mWorld.mRigidBodyComponents.getBodyType(mEntity) != BodyType::DYNAMIC) return;
@@ -936,6 +942,8 @@ void RigidBody::setAngularLockAxisFactor(const Vector3& angularLockAxisFactor) c
  * @param torque The external torque to apply on the body (in world-space)
  */
 void RigidBody::applyWorldTorque(const Vector3& torque) {
+
+    assert(torque.isFinite());
 
     // If it is not a dynamic body, we do nothing
     if (mWorld.mRigidBodyComponents.getBodyType(mEntity) != BodyType::DYNAMIC) return;
